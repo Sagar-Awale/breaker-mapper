@@ -1,4 +1,4 @@
-### 9. Breaker mapper
+# Breaker mapper
 
 **Problem:** Fuse boxes are often unlabelled or labelled wrongly. Homeowners and renters end up flipping switches and walking from room to room to find the right one.
 
