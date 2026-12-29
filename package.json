@@ -1,0 +1,13 @@
+{
+  "name": "breaker-mapper",
+  "version": "0.1.0",
+  "description": "Map fuse box breakers using everyday phones and laptops over home Wi-Fi.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
