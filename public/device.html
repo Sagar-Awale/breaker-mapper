@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breaker mapper — Socket device</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Breaker mapper</h1>
+      <p class="muted">Plug this device into the socket you want to map and keep this page open.</p>
+    </header>
+
+    <section id="error-box" class="safety-box hidden"></section>
+
+    <section id="register-section" class="card">
+      <h2>Where is this device plugged in?</h2>
+      <form id="register-form">
+        <div class="field">
+          <label for="room-input">Room</label>
+          <input id="room-input" type="text" required placeholder="e.g. Kitchen" />
+        </div>
+        <div class="field">
+          <label for="socket-input">Socket name</label>
+          <input id="socket-input" type="text" required placeholder="e.g. Counter left" />
+        </div>
+        <button type="submit" class="btn primary large">Join run</button>
+      </form>
+    </section>
+
+    <section id="watch-section" class="card hidden">
+      <h2 id="device-location"></h2>
+      <p>
+        <span id="power-pill" class="pill ok">Charging</span>
+        <span id="mode-pill" class="pill">Checking battery...</span>
+        <span id="connection-pill" class="pill ok">Connected</span>
+      </p>
+
+      <p id="mode-description" class="muted"></p>
+      <p id="queue-status" class="muted"></p>
+
+      <div id="manual-controls" class="hidden" style="margin-top: 16px;">
+        <button id="lost-power-btn" type="button" class="btn danger large">This device lost power</button>
+        <button id="restored-power-btn" type="button" class="btn primary large hidden">Power is back</button>
+      </div>
+
+      <details id="fallback-manual" class="hidden" style="margin-top: 16px;">
+        <summary class="muted">Need to report manually?</summary>
+        <div class="actions" style="margin-top: 10px;">
+          <button id="fallback-lost-btn" type="button" class="btn danger">This device lost power</button>
+          <button id="fallback-restored-btn" type="button" class="btn">Power is back</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module" src="/device.js"></script>
+</body>
+</html>

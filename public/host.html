@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breaker mapper — Guided run</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Breaker mapper</h1>
+      <p class="muted">Plug phones and laptops into sockets around the home, then flip breakers one at a time.</p>
+    </header>
+
+    <section id="error-banner" class="safety-box hidden"></section>
+
+    <section id="setup-view">
+      <div class="card">
+        <h2>1. Connect phones and laptops</h2>
+        <p>Plug each device into a socket and put it on your home Wi-Fi. In <strong>Chrome or Edge</strong>, open this address and the device reports by itself:</p>
+        <div id="lan-urls"></div>
+        <p class="muted">The browser first warns that the connection is not private, because this laptop made its own certificate. Choose <strong>Advanced</strong>, then <strong>Proceed</strong>.</p>
+        <p>On an <strong>iPhone or iPad, or in Firefox or Safari</strong>, open this address and tap a button when the power goes:</p>
+        <div id="manual-urls"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Joined devices (<span id="device-count">0</span>)</h2>
+        <ul id="device-list" class="list"></ul>
+      </div>
+
+      <div class="safety-box">
+        <h2>Safety note</h2>
+        <p id="safety-note-text"></p>
+        <label class="checkbox-row">
+          <input type="checkbox" id="safety-checkbox" />
+          <span>I have read this safety note and checked that nobody relies on powered medical equipment.</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>3. Start the guided run</h2>
+        <div class="actions">
+          <input id="first-breaker-label" class="inline-input" type="text" placeholder="Breaker 1" />
+          <button id="start-run-btn" type="button" class="btn primary" disabled>Start with Breaker 1</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="active-run-view" class="hidden">
+      <div class="card">
+        <h2 id="step-heading">Breaker 1</h2>
+        <p id="step-instruction"></p>
+
+        <h3>Devices that reported losing power on this breaker</h3>
+        <ul id="active-breaker-reports" class="list"></ul>
+
+        <div id="controls-breaker-off" class="actions" style="margin-top: 16px;">
+          <button id="mark-on-btn" type="button" class="btn primary">I turned it back ON</button>
+        </div>
+
+        <div id="controls-breaker-on" class="hidden" style="margin-top: 16px;">
+          <p class="muted">
+            If your Wi-Fi router was on this breaker, wait a moment for Wi-Fi to come back so devices can send their saved reports.
+          </p>
+          <div class="actions">
+            <input id="next-breaker-label" class="inline-input" type="text" placeholder="Next breaker name" />
+            <button id="next-breaker-btn" type="button" class="btn primary">Next breaker</button>
+            <button id="finish-run-btn" type="button" class="btn">Finish run</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Map so far</h3>
+        <div id="live-map-container"></div>
+      </div>
+    </section>
+
+    <section id="finished-view" class="hidden">
+      <div class="card">
+        <div class="map-header">
+          <div>
+            <h2>Final breaker map</h2>
+            <p class="muted">Print this map and keep it by the fuse box.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="/map" target="_blank" rel="noopener">Open printable map</a>
+            <button id="reset-run-btn" type="button" class="btn">Start new run</button>
+          </div>
+        </div>
+        <div id="final-map-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/host.js"></script>
+</body>
+</html>
